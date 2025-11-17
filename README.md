@@ -60,8 +60,7 @@ cd supabase-and-render-poc
 
 The database schema has already been created. Your Supabase credentials are:
 
-- **Project URL**: `https://tigwrlzvaoulldlncxcs.supabase.co`
-- **Anon Key**: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpZ3dybHp2YW91bGxkbG5jeGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMzNTY1NDUsImV4cCI6MjA3ODkzMjU0NX0.TVyP6IbOrksc7kqsLXLXNFIA5ahsJI8XBcdHp-fonwQ`
+
 
 The `products` table has been created with the following schema:
 - `id` (UUID, primary key)
@@ -85,8 +84,7 @@ Create a `.env` file in the `backend` directory:
 
 ```env
 PORT=3001
-SUPABASE_URL=https://tigwrlzvaoulldlncxcs.supabase.co
-SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpZ3dybHp2YW91bGxkbG5jeGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMzNTY1NDUsImV4cCI6MjA3ODkzMjU0NX0.TVyP6IbOrksc7kqsLXLXNFIA5ahsJI8XBcdHp-fonwQ
+
 ```
 
 Start the backend server:
@@ -160,8 +158,7 @@ The frontend will run on `http://localhost:3000`
 5. Add Environment Variables:
    - `NODE_ENV` = `production`
    - `PORT` = `3001` (Render will override this, but good to have)
-   - `SUPABASE_URL` = `https://tigwrlzvaoulldlncxcs.supabase.co`
-   - `SUPABASE_ANON_KEY` = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpZ3dybHp2YW91bGxkbG5jeGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMzNTY1NDUsImV4cCI6MjA3ODkzMjU0NX0.TVyP6IbOrksc7kqsLXLXNFIA5ahsJI8XBcdHp-fonwQ`
+   
 
 6. Click "Create Web Service"
 
@@ -195,15 +192,13 @@ You can also use the provided `render.yaml` file for automated deployment:
 ### Backend (.env)
 ```
 PORT=3001
-SUPABASE_URL=https://tigwrlzvaoulldlncxcs.supabase.co
-SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpZ3dybHp2YW91bGxkbG5jeGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMzNTY1NDUsImV4cCI6MjA3ODkzMjU0NX0.TVyP6IbOrksc7kqsLXLXNFIA5ahsJI8XBcdHp-fonwQ
+
 ```
 
 ### Frontend (.env)
 ```
 VITE_API_URL=http://localhost:3001  # For local dev
-VITE_SUPABASE_URL=https://tigwrlzvaoulldlncxcs.supabase.co
-VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpZ3dybHp2YW91bGxkbG5jeGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMzNTY1NDUsImV4cCI6MjA3ODkzMjU0NX0.TVyP6IbOrksc7kqsLXLXNFIA5ahsJI8XBcdHp-fonwQ
+
 # For production, use your Render backend URL for VITE_API_URL
 ```
 
