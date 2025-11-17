@@ -1,0 +1,46 @@
+services:
+  # Backend API Service
+  - type: web
+    name: inventory-backend
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        fromService:
+          type: web
+          name: inventory-backend
+          property: port
+      - key: SUPABASE_URL
+        sync: false
+        value: https://tigwrlzvaoulldlncxcs.supabase.co
+      - key: SUPABASE_ANON_KEY
+        sync: false
+        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpZ3dybHp2YW91bGxkbG5jeGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMzNTY1NDUsImV4cCI6MjA3ODkzMjU0NX0.TVyP6IbOrksc7kqsLXLXNFIA5ahsJI8XBcdHp-fonwQ
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+        # Optional: Add your service role key here for better security
+
+  # Frontend Service
+  - type: static
+    name: inventory-frontend
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+        # This will be set to your backend URL after deployment
+        # Format: https://inventory-backend.onrender.com
+      - key: VITE_SUPABASE_URL
+        sync: false
+        value: https://tigwrlzvaoulldlncxcs.supabase.co
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpZ3dybHp2YW91bGxkbG5jeGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMzNTY1NDUsImV4cCI6MjA3ODkzMjU0NX0.TVyP6IbOrksc7kqsLXLXNFIA5ahsJI8XBcdHp-fonwQ
+
